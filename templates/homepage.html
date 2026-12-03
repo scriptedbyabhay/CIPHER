@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="SafeAuth User Dashboard">
+  <title>Dashboard</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: #f4f6f9;
+      color: #1e293b;
+      min-height: 100vh;
+    }
+
+    /* Top Navigation Bar */
+    .navbar {
+      background-color: #ffffff;
+      border-bottom: 1px solid #e2e8f0;
+      padding: 16px 32px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 1.25rem;
+      color: #0f172a;
+      text-decoration: none;
+    }
+
+    .badge {
+      background-color: #eff6ff;
+      color: #2563eb;
+      font-size: 0.7rem;
+      font-weight: 600;
+      padding: 3px 10px;
+      border-radius: 999px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .user-email {
+      font-size: 0.9rem;
+      color: #64748b;
+    }
+
+    .btn-logout {
+      padding: 8px 16px;
+      background-color: #f1f5f9;
+      color: #334155;
+      border-radius: 8px;
+      font-size: 0.875rem;
+      font-weight: 600;
+      text-decoration: none;
+      transition: background-color 0.2s ease;
+    }
+
+    .btn-logout:hover {
+      background-color: #e2e8f0;
+    }
+
+    /* Main Container */
+    .container {
+      max-width: 960px;
+      margin: 40px auto;
+      padding: 0 20px;
+    }
+
+    .welcome-banner {
+      background: #ffffff;
+      padding: 32px;
+      border-radius: 12px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.04);
+      margin-bottom: 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .welcome-banner h1 {
+      font-size: 1.5rem;
+      color: #0f172a;
+      margin-bottom: 6px;
+    }
+
+    .welcome-banner p {
+      font-size: 0.95rem;
+      color: #64748b;
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background-color: #ecfdf5;
+      color: #059669;
+      font-size: 0.85rem;
+      font-weight: 600;
+      padding: 6px 14px;
+      border-radius: 999px;
+    }
+
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      background-color: #10b981;
+      border-radius: 50%;
+    }
+
+    /* Grid Cards */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 20px;
+    }
+
+    .card {
+      background: #ffffff;
+      padding: 24px;
+      border-radius: 12px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.04);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .card h2 {
+      font-size: 1.1rem;
+      color: #0f172a;
+      margin-bottom: 8px;
+    }
+
+    .card p {
+      font-size: 0.9rem;
+      color: #64748b;
+      line-height: 1.5;
+      margin-bottom: 20px;
+    }
+
+    .card-link {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: #2563eb;
+      text-decoration: none;
+    }
+
+    .card-link:hover {
+      text-decoration: underline;
+    }
+
+    @media (max-width: 600px) {
+      .navbar {
+        padding: 16px 20px;
+      }
+      .user-email {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Navigation -->
+  <header class="navbar">
+    <a href="dashboard.html" class="brand">
+      SafeAuth <span class="badge">Portal</span>
+    </a>
+    <div class="nav-actions">
+      <span class="user-email">user@example.com</span>
+      <a href="index.html" class="btn-logout">Sign Out</a>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="container">
+    <section class="welcome-banner">
+      <div>
+        <h1>Welcome back, User</h1>
+        <p>Your account is active and protected with SafeAuth.</p>
+      </div>
+      <span class="status-pill">
+        <span class="status-dot"></span> Authenticated Session
+      </span>
+    </section>
+
+    <section class="grid">
+      <div class="card">
+        <div>
+          <h2>Security &amp; 2FA</h2>
+          <p>Manage two-factor authentication, authenticator apps, and backup recovery codes.</p>
+        </div>
+        <a href="#security" class="card-link">Configure Security &rarr;</a>
+      </div>
+
+      <div class="card">
+        <div>
+          <h2>Active Sessions</h2>
+          <p>Review devices currently signed into your account and revoke unrecognized logins.</p>
+        </div>
+        <a href="#sessions" class="card-link">Manage Devices &rarr;</a>
+      </div>
+
+      <div class="card">
+        <div>
+          <h2>Profile Settings</h2>
+          <p>Update your personal information, email address, and account password.</p>
+        </div>
+        <a href="#profile" class="card-link">Edit Profile &rarr;</a>
+      </div>
+    </section>
+  </main>
+
+</body>
+</html>
