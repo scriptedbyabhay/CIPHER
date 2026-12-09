@@ -1,0 +1,1 @@
+[![Architecture diagram of scriptedbyabhay/userauthapp](https://gitdiagram.com/scriptedbyabhay/userauthapp/diagram.png)](https://gitdiagram.com/scriptedbyabhay/userauthapp?utm_source=readme&utm_medium=picture)
